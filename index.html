@@ -18,16 +18,20 @@ section { margin-top: 2.5rem; }
 h2 { text-align: center; line-height: 1.25; margin: 0 0 1rem; font-size: 1.85rem; }
 img, video { display: block; width: 100%; height: auto; }
 .method { display: block; cursor: zoom-in; }
-details { border: 1px solid #dedede; border-radius: .65rem; margin-top: .65rem; }
-summary { cursor: pointer; font-weight: 650; padding: .65rem 1rem; }
-summary:focus-visible, a:focus-visible { outline: 2px solid #23649b; outline-offset: 2px; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 0 1rem 1rem; }
-figure { margin: 0; min-width: 0; }
-figcaption { font-weight: 600; margin-bottom: .4rem; }
-video { background: #161616; border-radius: .35rem; }
-.long { padding: 0 1rem 1rem; }
-.long video { aspect-ratio: 295 / 108; object-fit: contain; }
-@media (max-width: 680px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+main p, figcaption, .tldr { text-align: justify; }
+figure { margin: 0; }
+figcaption { margin-top: .9rem; }
+.conference { font-weight: 700; margin: 0 0 1rem; }
+.tldr { margin: .9rem 0 0; }
+.teaser { margin-top: 1.25rem; aspect-ratio: 295 / 108; }
+video { background: #161616; border-radius: .35rem; object-fit: contain; }
+.comparison + .comparison { margin-top: 2rem; }
+.comparison h3 { margin: 0 0 .5rem; }
+[role="tablist"] { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .75rem; }
+[role="tab"] { background: #eef2f6; color: #262626; padding: .35rem .75rem; }
+[role="tab"][aria-selected="true"] { background: #23649b; color: white; }
+.comparison video { aspect-ratio: 2428 / 625; }
+button:focus-visible, a:focus-visible { outline: 2px solid #23649b; outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -35,7 +39,10 @@ video { background: #161616; border-radius: .35rem; }
 <h1>TriAvatar: Learning a Unified Surface for Geometry, Appearance, and Deformation of Animatable Avatars</h1>
 <p class="authors">Ze Li, Meng Zhang, Yang Chen, Jingxiang Lin, Qichen Xie, Runze Li, P.Y. Mok</p>
 <p class="affiliation">The Hong Kong University of Science and Technology, Hong Kong SAR</p>
+<p class="conference">AAAI 2027</p>
 <button disabled>Paper</button> <button disabled>Code</button>
+<video class="teaser" controls playsinline preload="none" poster="assets/animation-poster.png" src="assets/videos/long-sequence.mp4" aria-label="TriAvatar teaser animation"></video>
+<p class="tldr"><strong>TL;DR:</strong> TriAvatar unifies geometry, appearance, and pose-dependent deformation on a single continuous triangular surface, achieving cleaner geometry, sharp rendering, and real-time animation (&gt;110 FPS) from a monocular video.</p>
 </header>
 <main>
 <section>
@@ -44,41 +51,52 @@ video { background: #161616; border-radius: .35rem; }
 </section>
 <section>
 <h2>Method Overview</h2>
-<a class="method" href="assets/method.png" aria-label="Open the full-resolution method figure"><img src="assets/method.png" alt="Overview of the TriAvatar method"></a>
+<figure><a class="method" href="assets/method.png" aria-label="Open the full-resolution method figure"><img src="assets/method.png" alt="Overview of the TriAvatar method"></a><figcaption><strong>Overview of TriAvatar.</strong> Starting from a human template, we parameterize canonical geometry and color via continuous hash-encoded fields, promoting spatial coherence over independent element-wise optimization. Rather than regressing unconstrained vertex offsets, we predict local-pose-conditioned deformation gradients and integrate them into globally coherent displacements via a Poisson solve. Finally, the articulated surface is rendered through differentiable triangle rasterization using our solid-interior soft-exterior kernel, preserving explicit geometric support while enabling high-fidelity rendering.</figcaption></figure>
 </section>
 <section>
 <h2>Animation Video</h2>
-<details name="animation"><summary>Subject 34</summary><div class="grid">
-<figure><figcaption>Appearance Comparison</figcaption><video controls playsinline preload="metadata" data-src="assets/videos/subject-34-appearance.mp4" aria-label="Subject 34 appearance comparison"></video></figure>
-<figure><figcaption>Geometry Comparison</figcaption><video controls playsinline preload="metadata" data-src="assets/videos/subject-34-geometry.mp4" aria-label="Subject 34 geometry comparison"></video></figure>
-</div></details>
-<details name="animation"><summary>Subject 39</summary><div class="grid">
-<figure><figcaption>Appearance Comparison</figcaption><video controls playsinline preload="metadata" data-src="assets/videos/subject-39-appearance.mp4" aria-label="Subject 39 appearance comparison"></video></figure>
-<figure><figcaption>Geometry Comparison</figcaption><video controls playsinline preload="metadata" data-src="assets/videos/subject-39-geometry.mp4" aria-label="Subject 39 geometry comparison"></video></figure>
-</div></details>
-<details name="animation"><summary>Subject 86</summary><div class="grid">
-<figure><figcaption>Appearance Comparison</figcaption><video controls playsinline preload="metadata" data-src="assets/videos/subject-86-appearance.mp4" aria-label="Subject 86 appearance comparison"></video></figure>
-<figure><figcaption>Geometry Comparison</figcaption><video controls playsinline preload="metadata" data-src="assets/videos/subject-86-geometry.mp4" aria-label="Subject 86 geometry comparison"></video></figure>
-</div></details>
-<details name="animation"><summary>Subject 88</summary><div class="grid">
-<figure><figcaption>Appearance Comparison</figcaption><video controls playsinline preload="metadata" data-src="assets/videos/subject-88-appearance.mp4" aria-label="Subject 88 appearance comparison"></video></figure>
-<figure><figcaption>Geometry Comparison</figcaption><video controls playsinline preload="metadata" data-src="assets/videos/subject-88-geometry.mp4" aria-label="Subject 88 geometry comparison"></video></figure>
-</div></details>
-<details name="animation"><summary>Long-Sequence Animation</summary><div class="long">
-<video controls playsinline preload="metadata" poster="assets/animation-poster.png" data-src="assets/videos/long-sequence.mp4" aria-label="Long-sequence animation from estimated poses"></video>
-</div></details>
+<div class='comparison'><h3 id='appearance-heading'>Appearance Comparison</h3><div role='tablist' aria-labelledby='appearance-heading'>
+<button type='button' role='tab' id='appearance-tab-34' aria-controls='appearance-panel' aria-selected='true' tabindex='0' data-src='assets/videos/subject-34-appearance.mp4'>Subject 34</button>
+<button type='button' role='tab' id='appearance-tab-39' aria-controls='appearance-panel' aria-selected='false' tabindex='-1' data-src='assets/videos/subject-39-appearance.mp4'>Subject 39</button>
+<button type='button' role='tab' id='appearance-tab-86' aria-controls='appearance-panel' aria-selected='false' tabindex='-1' data-src='assets/videos/subject-86-appearance.mp4'>Subject 86</button>
+<button type='button' role='tab' id='appearance-tab-88' aria-controls='appearance-panel' aria-selected='false' tabindex='-1' data-src='assets/videos/subject-88-appearance.mp4'>Subject 88</button>
+</div><div role='tabpanel' id='appearance-panel' aria-labelledby='appearance-tab-34'><video controls playsinline preload='none' aria-label='Appearance Comparison — Subject 34'></video></div></div>
+<div class='comparison'><h3 id='geometry-heading'>Geometry Comparison</h3><div role='tablist' aria-labelledby='geometry-heading'>
+<button type='button' role='tab' id='geometry-tab-34' aria-controls='geometry-panel' aria-selected='true' tabindex='0' data-src='assets/videos/subject-34-geometry.mp4'>Subject 34</button>
+<button type='button' role='tab' id='geometry-tab-39' aria-controls='geometry-panel' aria-selected='false' tabindex='-1' data-src='assets/videos/subject-39-geometry.mp4'>Subject 39</button>
+<button type='button' role='tab' id='geometry-tab-86' aria-controls='geometry-panel' aria-selected='false' tabindex='-1' data-src='assets/videos/subject-86-geometry.mp4'>Subject 86</button>
+<button type='button' role='tab' id='geometry-tab-88' aria-controls='geometry-panel' aria-selected='false' tabindex='-1' data-src='assets/videos/subject-88-geometry.mp4'>Subject 88</button>
+</div><div role='tabpanel' id='geometry-panel' aria-labelledby='geometry-tab-34'><video controls playsinline preload='none' aria-label='Geometry Comparison — Subject 34'></video></div></div>
 </section>
 </main>
 <script>
-for (const panel of document.querySelectorAll('details')) {
-  panel.addEventListener('toggle', () => {
-    for (const video of panel.querySelectorAll('video')) {
-      if (!panel.open) {
-        video.pause();
-      } else if (!video.hasAttribute('src')) {
-        video.src = video.dataset.src;
-      }
+for (const comparison of document.querySelectorAll('.comparison')) {
+  const tabs = [...comparison.querySelectorAll('[role="tab"]')];
+  const panel = comparison.querySelector('[role="tabpanel"]');
+  const video = panel.querySelector('video');
+  function select(tab) {
+    if (video.getAttribute('src') === tab.dataset.src) return;
+    video.pause();
+    for (const item of tabs) {
+      item.setAttribute('aria-selected', String(item === tab));
+      item.tabIndex = item === tab ? 0 : -1;
     }
+    panel.setAttribute('aria-labelledby', tab.id);
+    video.setAttribute('aria-label', comparison.querySelector('h3').textContent + ' — ' + tab.textContent);
+    video.src = tab.dataset.src;
+  }
+  select(tabs[0]);
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', event => {
+      const targets = { ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length, Home: 0, End: tabs.length - 1 };
+      if (!Object.hasOwn(targets, event.key)) return;
+      event.preventDefault();
+      const next = tabs[targets[event.key]];
+      select(next);
+      next.focus();
+    });
   });
 }
 </script>
